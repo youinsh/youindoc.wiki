@@ -2133,7 +2133,7 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 
 
-## 频道装修-获取主题信息
+## 频道装修-播放页logo。页脚数据获取
 ```
 GET /api/v2/decoration/theme/info/{{id}}/
 ```
@@ -2165,13 +2165,14 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
         "video_logo": "static/test.jpg",//企业logo图片地址
         "watch_background_image": "static/bg.jpg",//观看页背景图地址
         "footer_info": "着是个页脚1111",//页脚信息
+        "footer_image": "https://newtestcdn.youinsh.cn/staging/static/logo/foot_image.jpg",//页脚图片
         "create_time": "2019-08-15T16:01:30.956201"//创建时间
     }
 }
 ```
 
 
-## 频道装修-设置主题
+## 频道装修-播放页logo/页脚数据修改
 ```
 POST /api/v2/decoration/theme/edit/
 ```
@@ -2181,8 +2182,9 @@ POST /api/v2/decoration/theme/edit/
 |----|----|----|----|
 |course|`str`|是|频道id|
 |video_logo|`str`|否|频道logo|
-|watch_background_image|`str`|否|观看页背景图|
+|footer_info|`str`|否|页脚图片|
 |footer_info|`str`|否|页脚说明|
+
 
 
 #### 请求示例
@@ -2193,7 +2195,7 @@ Content-Type: application/json
 {
 	"course":"10",
     "video_logo": "static/test.jpg",
-    "watch_background_image": "static/bg.jpg",
+    "footer_info": "static/bg.jpg",
     "footer_info": "着是个页脚"
 }
 ```
@@ -2209,6 +2211,7 @@ Content-Type: application/json
         "video_logo": "static/test.jpg",
         "watch_background_image": "static/bg.jpg",
         "footer_info": "着是个页脚",
+        "footer_image": "https://newtestcdn.youinsh.cn/staging/static/logo/foot_image.jpg",
         "create_time": "2019-08-15T16:01:30.956201"
     }
 }
