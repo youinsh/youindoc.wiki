@@ -135,11 +135,11 @@
   - [参数](#%E5%8F%82%E6%95%B0-32)
     - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-32)
   - [返回](#%E8%BF%94%E5%9B%9E-32)
-- [频道装修-获取主题信息](#%E9%A2%91%E9%81%93%E8%A3%85%E4%BF%AE-%E8%8E%B7%E5%8F%96%E4%B8%BB%E9%A2%98%E4%BF%A1%E6%81%AF)
+- [频道装修-播放页logo。页脚数据获取](#%E9%A2%91%E9%81%93%E8%A3%85%E4%BF%AE-%E6%92%AD%E6%94%BE%E9%A1%B5logo%E9%A1%B5%E8%84%9A%E6%95%B0%E6%8D%AE%E8%8E%B7%E5%8F%96)
   - [参数](#%E5%8F%82%E6%95%B0-33)
     - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-33)
   - [返回](#%E8%BF%94%E5%9B%9E-33)
-- [频道装修-设置主题](#%E9%A2%91%E9%81%93%E8%A3%85%E4%BF%AE-%E8%AE%BE%E7%BD%AE%E4%B8%BB%E9%A2%98)
+- [频道装修-播放页logo/页脚数据修改](#%E9%A2%91%E9%81%93%E8%A3%85%E4%BF%AE-%E6%92%AD%E6%94%BE%E9%A1%B5logo%E9%A1%B5%E8%84%9A%E6%95%B0%E6%8D%AE%E4%BF%AE%E6%94%B9)
   - [参数](#%E5%8F%82%E6%95%B0-34)
     - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-34)
   - [返回](#%E8%BF%94%E5%9B%9E-34)
@@ -207,6 +207,22 @@
   - [参数](#%E5%8F%82%E6%95%B0-50)
     - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-50)
   - [返回](#%E8%BF%94%E5%9B%9E-50)
+- [频道装修-自定义广告获取频道广告设置](#%E9%A2%91%E9%81%93%E8%A3%85%E4%BF%AE-%E8%87%AA%E5%AE%9A%E4%B9%89%E5%B9%BF%E5%91%8A%E8%8E%B7%E5%8F%96%E9%A2%91%E9%81%93%E5%B9%BF%E5%91%8A%E8%AE%BE%E7%BD%AE)
+  - [参数](#%E5%8F%82%E6%95%B0-51)
+    - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-51)
+  - [返回](#%E8%BF%94%E5%9B%9E-51)
+- [频道装修-自定义广告-新建或者修改](#%E9%A2%91%E9%81%93%E8%A3%85%E4%BF%AE-%E8%87%AA%E5%AE%9A%E4%B9%89%E5%B9%BF%E5%91%8A-%E6%96%B0%E5%BB%BA%E6%88%96%E8%80%85%E4%BF%AE%E6%94%B9)
+  - [参数](#%E5%8F%82%E6%95%B0-52)
+    - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-52)
+  - [返回](#%E8%BF%94%E5%9B%9E-52)
+- [频道装修-自定义菜单 删除](#%E9%A2%91%E9%81%93%E8%A3%85%E4%BF%AE-%E8%87%AA%E5%AE%9A%E4%B9%89%E8%8F%9C%E5%8D%95-%E5%88%A0%E9%99%A4-1)
+  - [参数](#%E5%8F%82%E6%95%B0-53)
+    - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-53)
+  - [返回](#%E8%BF%94%E5%9B%9E-53)
+- [频道装修-获取现有问卷信息](#%E9%A2%91%E9%81%93%E8%A3%85%E4%BF%AE-%E8%8E%B7%E5%8F%96%E7%8E%B0%E6%9C%89%E9%97%AE%E5%8D%B7%E4%BF%A1%E6%81%AF)
+  - [参数](#%E5%8F%82%E6%95%B0-54)
+    - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-54)
+  - [返回](#%E8%BF%94%E5%9B%9E-54)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -2897,5 +2913,341 @@ Content-Type: application/json
     "code": 200,
     "msg": "success",
     "result": {}
+}
+```
+
+
+
+## 频道装修-自定义广告获取频道广告设置
+```
+GET /api/v2/decoration/advertisement/info/{{id}}/
+```
+### 参数
+
+|名称|类型|是否必须|描述|
+|----|----|----|----|
+|id|`int`|是|频道id|
+
+#### 请求示例
+
+```json
+GET /api/v2/decoration/advertisement/info/{{id}}/
+
+Content-Type: application/json
+
+Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+### 返回
+```json
+{
+    "result": [
+        {
+            "id": 16,   //广告id
+            "adv_type": "mobile",//广告显示端，mobilde:手机广告,pc:web广告
+            "adv_position": "top",//广告位置，top：顶部，center：中部
+            "show_type": "text",//广告类型，text：显示文字，image：显示图片
+            "adv_name": "test3wwwww",//显示的文字内容
+            "adv_image": null,//显示的图片地址
+            "hyperlink_url": "https://baidu.com",//超链接店址
+            "create_time": "2019-08-26T11:36:15.287772"//新建时间
+        },
+        {
+            "id": 17,
+            "adv_type": "mobile",
+            "adv_position": "top",
+            "show_type": "text",
+            "adv_name": "test4",
+            "adv_image": null,
+            "hyperlink_url": "https://baidu.com",
+            "create_time": "2019-08-26T11:36:15.289044"
+        },
+        {
+            "id": 18,
+            "adv_type": "mobile",
+            "adv_position": "top",
+            "show_type": "image",
+            "adv_name": null,
+            "adv_image": "https://newtestcdn.youinsh.cn/staging/static/kjwefjkew/kwjenf.jpg",
+            "hyperlink_url": "https://baidu.com",
+            "create_time": "2019-08-26T11:36:15.290254"
+        }
+    ],
+    "msg": "success",
+    "code": 200
+}
+```
+
+
+## 频道装修-自定义广告-新建或者修改
+```
+POST /api/v2/decoration/advertisement/update/
+```
+### 参数
+
+|名称|类型|是否必须|描述|
+|----|----|----|----|
+|course|`str`|是|频道id|
+|menu_name|`str`|是|是否显示 0:不显示，1显示|
+|menu_type|`str`|是|显示的公众号名称|
+|content|`str`|是|图片oss路径|
+|association|`str`|否|关联当视频id（此字段目前不需要，暂未开发）|
+```
+广告搜索出来当所有广告都应该带入参数。
+旧的已经存在都广告都必须有id这个参数，
+新建的广告不需要id
+当前频道有多少个广告带入多少个字典
+```
+
+#### 请求示例
+```json
+POST /api/v2/decoration/advertisement/update/
+
+Content-Type: application/json
+[
+    {
+    	"id":16,// 广告id，有此参数此广告已经存在，作为修改
+        "course": "10", //频道id
+        "adv_type": "mobile",//广告是手机还是web，参数固定为mobile或者pc
+        "adv_position": "top",//广告位置参数，top或者center
+        "show_type": "text",//广告类型文字还是图片，text或者image
+        "adv_name": "test3wwwww",//如果是文字，文字广告内容
+        "hyperlink_url": "https://baidu.com"//图片广告图片oss地址
+    },
+    {
+    	"id":17,
+        "course": "10",
+        "adv_type": "mobile",
+        "adv_position": "top",
+        "show_type": "text",
+        "adv_name": "test4",
+        "hyperlink_url": "https://baidu.com"
+    },
+    {
+    	"id":18,
+        "course": "10",
+        "adv_type": "mobile",
+        "adv_position": "top",
+        "show_type": "image",
+        "adv_image": "static/kjwefjkew/kwjenf.jpg",
+        "hyperlink_url": "https://baidu.com"
+    },
+    {
+        "course": "10",
+        "adv_type": "mobile",
+        "adv_position": "top",
+        "show_type": "text",
+        "adv_name": "test4new",
+        "hyperlink_url": "https://baidu.com"
+    },
+    {
+        "course": "10",
+        "adv_type": "mobile",
+        "adv_position": "top",
+        "show_type": "image",
+        "adv_image": "static/kjwefjkew/aaaaaaaa.jpg",
+        "hyperlink_url": "https://baidu.com"
+    }
+]
+```
+### 返回
+```json
+{
+    "code": 200,
+    "msg": "success",
+    "result": {
+    }
+}
+```
+
+
+
+
+## 频道装修-自定义菜单 删除
+```
+POST /api/v2/decoration/advertisement/del/{{id}}
+```
+### 参数
+
+|名称|类型|是否必须|描述|
+|----|----|----|----|
+|id|`str`|是|获取到到自定义菜单的id|
+
+#### 请求示例
+```json
+POST /api/v2/decoration/custommenu/del/{{id}}
+
+Content-Type: application/json
+
+```
+### 返回
+```json
+{
+    "code": 200,
+    "msg": "success",
+    "result": {}
+}
+```
+
+
+
+
+## 频道装修-获取现有问卷信息
+```
+GET /api/v2/decoration/questionnaire/info/{{id}}/
+```
+### 参数
+
+|名称|类型|是否必须|描述|
+|----|----|----|----|
+|id|`int`|是|频道id|
+
+#### 请求示例
+
+```json
+GET /api/v2/decoration/questionnaire/info/{{id}}/
+
+Content-Type: application/json
+
+Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+### 返回
+```json
+{
+    "result": {
+        "id": 8,    //问卷id
+        "course": "10",//频道id
+        "enterprise": "2",//企业id
+        "show_active": true,//是否显示
+        "que_position": "before",//显示在观看页前还是观看页ining：观看页，before：观看页前
+        "image": "https://newtestcdn.youinsh.cn/staging/static/xiugai.jpg",//图片地址
+        "name": "测试问卷修改",//问卷名称
+        "description": "修改后",//问卷描述
+        "questionnairecontent": [//问卷内容
+            {
+                "id": 13,//内容id
+                "questionnaire": "8",//所属问卷id
+                "show_type": "name",//内容类别，name：昵称，tel：手机，text_one：单行文字，text_mul：多行文字
+                "nickname": "昵称修改",//当类型为昵称，此属性有数据，昵称显示名字
+                "tel": null,//当类型为手机，此属性显示手机好吗
+                "send_code": 0,//当类型为手机，此属性是否发送验证码
+                "sms_alerts": 0,//当类型为手机，此属性是否短信提醒
+                "sms_start_time": null,//当类型为手机，设置开始时间
+                "sms_time_min": 0,//当类型为手机，开始前几分钟提醒
+                "content": null,//当类型为单行文字，文字内容
+                "multiline": null,//当类型为多行文字，文字内容
+                "must_fill": 0,//是否必填
+                "sort": 0,//排序
+                "create_time": "2019-08-28T10:47:39.286339"
+            },
+            {
+                "id": 14,
+                "questionnaire": "8",
+                "show_type": "tel",
+                "nickname": null,
+                "tel": "123232222",
+                "send_code": 1,
+                "sms_alerts": 1,
+                "sms_start_time": "2019-10-22T12:12:00",
+                "sms_time_min": 6,
+                "content": null,
+                "multiline": null,
+                "must_fill": 1,
+                "sort": 0,
+                "create_time": "2019-08-28T10:47:39.312104"
+            },
+            {
+                "id": 15,
+                "questionnaire": "8",
+                "show_type": "text_one",
+                "nickname": null,
+                "tel": null,
+                "send_code": 0,
+                "sms_alerts": 0,
+                "sms_start_time": null,
+                "sms_time_min": 0,
+                "content": "修改",
+                "multiline": null,
+                "must_fill": 0,
+                "sort": 0,
+                "create_time": "2019-08-28T10:47:39.336815"
+            },
+            {
+                "id": 16,
+                "questionnaire": "8",
+                "show_type": "text_mul",
+                "nickname": null,
+                "tel": null,
+                "send_code": 0,
+                "sms_alerts": 0,
+                "sms_start_time": null,
+                "sms_time_min": 0,
+                "content": null,
+                "multiline": "改改改",
+                "must_fill": 0,
+                "sort": 0,
+                "create_time": "2019-08-28T10:47:39.361684"
+            }
+        ],
+        "questionnairemultiplechoice": [//问卷内容，问答题和选择题
+            {
+                "id": 7,//内容id
+                "questionnaire": "8",//所属问卷
+                "show_type": "choice",//类型，choice：选择题，answer：问答题
+                "must_fill": 0,//是否必填
+                "essay_name": null,//当类型为问答题，问答题题目
+                "choice_name": "修改选择",//当类型为选择题，题目内容
+                "allow_text": 1,//当类型为选择题，是否允许自己填答案
+                "choice_type": "multiple",//当类型为选择题，single：单选题，multiple：多选题
+                "answerquestion": [//当类型为选择提，
+                    {
+                        "id": 10,//选择题选项id
+                        "choice_title": "A",//选项名称
+                        "choice_name": "aaa"//选项内容
+                    },
+                    {
+                        "id": 11,
+                        "choice_title": "B",
+                        "choice_name": "bbb"
+                    },
+                    {
+                        "id": 12,
+                        "choice_title": "C",
+                        "choice_name": "cbb"
+                    },
+                    {
+                        "id": 17,
+                        "choice_title": "D",
+                        "choice_name": "d"
+                    }
+                ]
+            },
+            {
+                "id": 8,
+                "questionnaire": "8",
+                "show_type": "answer",
+                "must_fill": 0,
+                "essay_name": "问答题目修改",
+                "choice_name": null,
+                "allow_text": 0,
+                "choice_type": "single",
+                "answerquestion": []
+            },
+            {
+                "id": 12,
+                "questionnaire": "8",
+                "show_type": "answer",
+                "must_fill": 0,
+                "essay_name": "问答题目新建",
+                "choice_name": null,
+                "allow_text": 0,
+                "choice_type": "single",
+                "answerquestion": []
+            }
+        ]
+    },
+    "msg": "success",
+    "code": 200
 }
 ```
