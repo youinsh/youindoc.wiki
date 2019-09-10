@@ -6,105 +6,9 @@
 
 
 
-## 创建文档
+## 获取当前用户是否已经评分
 ```
-POST /api/v1/course/document/add/{{id}}/
-```
-### 参数
-
-|名称|类型|是否必须|描述|
-|----|----|----|----|
-|id|`str`|是|直播的id|
-|doc_name|`str`|是|文档名称，上传的文件的名字|
-|images|`list`|是|转换后图片地址，按顺序组成list|
-
-
-#### 请求示例
-```json
-POST /api/v1/course/document/add/{{id}}/
-
-Content-Type: application/json
-{
-    "doc_name":"测试文档2",
-    "images":["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg"]
-}
-```
-### 返回
-```json
-{
-    "msg": "success",
-    "code": 200,
-    "result": {
-        "doc_id": 3//创建成功后返回的文档id
-    }
-}
-```
-
-## 删除文档
-```
-POST /api/v1/course/document/del/{{id}}/
-```
-### 参数
-
-|名称|类型|是否必须|描述|
-|----|----|----|----|
-|id|`str`|是|创建文档返回的文档id|
-
-
-#### 请求示例
-```json
-POST /api/v1/course/document/del/{{id}}/
-
-Content-Type: application/json
-
-```
-### 返回
-```json
-{
-    "msg": "success",
-    "code": 200,
-    "result": {
-    }
-}
-```
-
-
-## 设置当前文档为使用或者不使用，前端只显示使用中的文档
-```
-POST /api/v1/course/document/active/{{id}}/
-```
-### 参数
-
-|名称|类型|是否必须|描述|
-|----|----|----|----|
-|id|`str`|是|创建文档返回的文档id|
-|active|`int`|是|1使用，0不使用|
-
-
-#### 请求示例
-```json
-POST /api/v1/course/document/active/{{id}}/
-
-Content-Type: application/json
-
-{
-    "active":0
-}
-```
-### 返回
-```json
-{
-    "msg": "success",
-    "code": 200,
-    "result": {
-    }
-}
-```
-
-
-## 获取文档详细信息（有因前端使用）
-```
-GET /api/v1/course/document/details/{{id}}/
+GET /api/v1/course/socre/{{id}}/
 ```
 ### 参数
 
@@ -115,7 +19,7 @@ GET /api/v1/course/document/details/{{id}}/
 #### 请求示例
 
 ```json
-GET /api/v1/course/document/details/{{id}}/
+GET /api/v1/course/socre/{{id}}/
 
 Content-Type: application/json
 
@@ -126,37 +30,55 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```json
 {
     "msg": "success",
-    "code": 200,
-    "result": [
-        {
-            "id": 1,        //文档id
-            "course": 36,   //视频直播id
-            "video_id": "c2dbcdca516411e991c300163e00398d",//直播的video_id
-            "doc_name": "测试文档1",//文档名
-            "images": [     //文档的图片，按顺序
-                "1.jpg",
-                "2.jpg",
-                "3.jpg",
-                "4.jpg",
-                "5.jpg"
-            ]
-        },
-        {
-            "id": 2,
-            "course": 36,
-            "video_id": "c2dbcdca516411e991c300163e00398d",
-            "doc_name": "测试文档2",
-            "images": [
-                "1.jpg",
-                "2.jpg",
-                "3.jpg",
-                "4.jpg",
-                "5.jpg"
-            ]
-        }
-    ]
+    "result": {
+        "socre": true       //true已经评过分，false还没有评分
+    },
+    "code": 200
 }
 ```
+
+
+## 对课程评分
+```
+POST  /api/v1/course/socre/{{id}}/
+```
+### 参数
+
+|名称|类型|是否必须|描述|
+|----|----|----|----|
+|id|`str`|是|直播的id|
+|socre|`int`|是|分数，只能1，2，3，4，5，最大5分最少1分|
+
+
+#### 请求示例
+```json
+POST  /api/v1/course/socre/{{id}}/
+
+Content-Type: application/json
+{
+    "socre":5,
+}
+```
+### 返回
+```json
+{
+    "msg": "success",
+    "code": 200,
+    "result": {}
+}
+
+错误返回
+{
+    "msg": "已经参与过评分",
+    "code": 400,
+    "result": {}
+}
+
+```
+
+
+
+
 
 ## 获取推流地址(智慧教室对接使用)
 ```
