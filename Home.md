@@ -862,7 +862,8 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
             "video_image": "https://newtestcdn.youinsh.cn/staging/static/3.jpg",//封面图片
             "start_time":"2019-08-08T12:12:00",  //开始时间
             "browse_real_count": 10, //总观看人数
-            "video_status": "直播还未开始"
+            "video_status": "直播还未开始",
+            "active":1          //频道状态1:开启，2:关闭，3:删除
         },
         {
             "id": 5,
@@ -871,7 +872,8 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
             "video_image": "https://newtestcdn.youinsh.cn/staging/static/3.jpg",
             "start_time": null,
             "browse_real_count": 10,
-            "video_status": "直播还未开始"
+            "video_status": "直播还未开始",
+            "active":1          //频道状态1:开启，2:关闭，3:删除
         }
     ],
     "count": 6
@@ -1066,12 +1068,14 @@ Content-Type: application/json
 {
     "title": "修改标题",            //修改标题，
     "video_image": "static/3.jpg",//修改封面图oss路径
+    "start_time":"2019-09-20 12:12",//开始时间
     "show_chat": 1,                 //是否显示聊天页面 1是，0否
     "show_document": 1,             //是否显示文档1，0
     "document_download": 1,         //文档是否允许下载1，0
     "document_turn": 0,             //文档是否允许翻页1，0
     "show_index_watch": 1,          //是否允许观看1，0
-    "view_count_show": 1            //是否显示观看人数1，0
+    "view_count_show": 1,            //是否显示观看人数1，0
+    "active":1                      //1,开启频道，2:关闭频道，3:删除频道
 }
 ```
 ### 返回
@@ -1520,6 +1524,7 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
         "document_turn": false,                 //文档是否允许翻页
         "show_index_watch": true,//是否可以让用户观看
         "view_count_show": true,//是否显示观看量数据
+        "active": 2,            //此频道状态1:开启，2:关闭，3:删除
         "themesettings": {  //主题内容
             "video_logo": "static/logo/enterprise_logo.png",//企业logo地址
             "watch_background_image": "static/logo/background.png",//观看页背景图地址
