@@ -2996,6 +2996,7 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
             "adv_name": "test3wwwww",//显示的文字内容
             "adv_image": null,//显示的图片地址
             "hyperlink_url": "https://baidu.com",//超链接店址
+            "sort":1,//排序
             "create_time": "2019-08-26T11:36:15.287772"//新建时间
         },
         {
@@ -3006,6 +3007,7 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
             "adv_name": "test4",
             "adv_image": null,
             "hyperlink_url": "https://baidu.com",
+            "sort":2,//排序
             "create_time": "2019-08-26T11:36:15.289044"
         },
         {
@@ -3016,6 +3018,7 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
             "adv_name": null,
             "adv_image": "https://newtestcdn.youinsh.cn/staging/static/kjwefjkew/kwjenf.jpg",
             "hyperlink_url": "https://baidu.com",
+            "sort":3,//排序
             "create_time": "2019-08-26T11:36:15.290254"
         }
     ],
@@ -3034,10 +3037,13 @@ POST /api/v2/decoration/advertisement/update/
 |名称|类型|是否必须|描述|
 |----|----|----|----|
 |course|`str`|是|频道id|
-|menu_name|`str`|是|是否显示 0:不显示，1显示|
-|menu_type|`str`|是|显示的公众号名称|
-|content|`str`|是|图片oss路径|
-|association|`str`|否|关联当视频id（此字段目前不需要，暂未开发）|
+|adv_type|`str`|是|广告类型，手机：mobile，电脑：pc|
+|adv_name|`str`|是|文字广告的文字内容|
+|adv_image|`str`|是|图片广告的图片地址|
+|adv_position|`str`|是|广告位置，top：顶部。center：中间|
+|show_type|`str`|是|文字还是图片，text:文字，image:图片|
+|hyperlink_url|`str`|是|超链接地址|
+|sort|`str`|排序||
 ```
 广告搜索出来当所有广告都应该带入参数。
 旧的已经存在都广告都必须有id这个参数，
@@ -3058,42 +3064,21 @@ Content-Type: application/json
         "adv_position": "top",//广告位置参数，top或者center
         "show_type": "text",//广告类型文字还是图片，text或者image
         "adv_name": "test3wwwww",//如果是文字，文字广告内容
-        "hyperlink_url": "https://baidu.com"//图片广告图片oss地址
+        "adv_image":"xxx",//图片广告地址
+        "hyperlink_url": "https://baidu.com",//图片广告图片oss地址
+        "sort":1,//排序越小越靠前
     },
     {
-    	"id":17,
-        "course": "10",
-        "adv_type": "mobile",
-        "adv_position": "top",
-        "show_type": "text",
-        "adv_name": "test4",
-        "hyperlink_url": "https://baidu.com"
-    },
-    {
-    	"id":18,
-        "course": "10",
-        "adv_type": "mobile",
-        "adv_position": "top",
-        "show_type": "image",
-        "adv_image": "static/kjwefjkew/kwjenf.jpg",
-        "hyperlink_url": "https://baidu.com"
-    },
-    {
-        "course": "10",
-        "adv_type": "mobile",
-        "adv_position": "top",
-        "show_type": "text",
-        "adv_name": "test4new",
-        "hyperlink_url": "https://baidu.com"
-    },
-    {
-        "course": "10",
-        "adv_type": "mobile",
-        "adv_position": "top",
-        "show_type": "image",
-        "adv_image": "static/kjwefjkew/aaaaaaaa.jpg",
-        "hyperlink_url": "https://baidu.com"
+        "course": "10", //频道id
+        "adv_type": "mobile",//广告是手机还是web，参数固定为mobile或者pc
+        "adv_position": "top",//广告位置参数，top或者center
+        "show_type": "text",//广告类型文字还是图片，text或者image
+        "adv_name": "test3wwwww",//如果是文字，文字广告内容
+        "adv_image":"xxx",//图片广告地址
+        "hyperlink_url": "https://baidu.com",//图片广告图片oss地址
+        "sort":1,//排序越小越靠前
     }
+    
 ]
 ```
 ### 返回
