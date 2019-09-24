@@ -3094,7 +3094,7 @@ Content-Type: application/json
 
 
 
-## 频道装修-自定义菜单 删除
+## 频道装修-自定义广告 删除
 ```
 POST /api/v2/decoration/advertisement/del/{{id}}
 ```
@@ -3102,11 +3102,11 @@ POST /api/v2/decoration/advertisement/del/{{id}}
 
 |名称|类型|是否必须|描述|
 |----|----|----|----|
-|id|`str`|是|获取到到自定义菜单的id|
+|id|`str`|是|获取到到自定义广告的id|
 
 #### 请求示例
 ```json
-POST /api/v2/decoration/custommenu/del/{{id}}
+POST /api/v2/decoration/advertisement/del/{{id}}
 
 Content-Type: application/json
 
