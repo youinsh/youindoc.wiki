@@ -243,10 +243,6 @@
   - [参数](#%E5%8F%82%E6%95%B0-59)
     - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-59)
   - [返回](#%E8%BF%94%E5%9B%9E-59)
-- [后台首页-搜索排序](#%E5%90%8E%E5%8F%B0%E9%A6%96%E9%A1%B5-%E6%90%9C%E7%B4%A2%E6%8E%92%E5%BA%8F)
-  - [参数](#%E5%8F%82%E6%95%B0-60)
-    - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-60)
-  - [返回](#%E8%BF%94%E5%9B%9E-60)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -797,7 +793,7 @@ Content-Type: application/json
 
 ## 频道--获取频道简单列表（名称和id）
 ```
-GET /api/v2/course/video/video_shot_list/?page={{id}}&size={{id}}
+GET /api/v2/course/video/video_shot_list/
 ```
 ### 参数
 
@@ -810,7 +806,7 @@ GET /api/v2/course/video/video_shot_list/?page={{id}}&size={{id}}
 
 ```json
 
-GET /api/v2/course/video/video_shot_list/?page={{id}}&size={{id}}
+GET /api/v2/course/video/video_shot_list/
 
 Content-Type: application/json
 
@@ -820,8 +816,6 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ### 返回
 ```json
 {
-    "count": 4, //总数据条数
-    "next": null,//下一页地址
     "result": [
         {
             "id": 1,        //频道id
@@ -846,7 +840,6 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
     ],
     "msg": "success",
     "code": 200,
-    "previous": null        //上一页地址
 }
 ```
 
@@ -943,20 +936,23 @@ Content-Type: application/json
 
 ## 后台首页频道列表
 ```
-GET /api/v2/course/system/list/video_info/?page=1&size=10
+GET /api/v2/course/system/list/video_info/?q=搜索关键字&sort=默认排序&page=1&size=10
 ```
 ### 参数
 
 |名称|类型|是否必须|描述|
 |----|----|----|----|
+|q|`str`|否|搜索的关键字|
+|sort|`str`|否|默认排序|
 |page|`int`|否|当前页|
-|size|`int`|否|每页显示条数，不带默认为10|
+|size|`int`|否|每页包含数据|
 
 #### 请求示例
 
 ```json
+GET /api/v2/search/system/video/?q={{q}}&sort=默认排序&page={{x}}&size={{10}}
 
-GET /api/v2/course/system/list/video_info/?page=1&size=10
+q为搜索关键字可以为空，sort排序规则，默认排序，累计观看时长，累计观看人次，直播开始时间，直播结束时间
 
 Content-Type: application/json
 
@@ -3438,68 +3434,3 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
 
-## 后台首页-搜索排序
-```
-GET /api/v2/search/system/video/?q={{xxx}}&sort=默认排序
-```
-### 参数
-
-|名称|类型|是否必须|描述|
-|----|----|----|----|
-|q|`str`|否|搜索的关键字|
-|sort|`str`|否|默认排序|
-
-#### 请求示例
-
-```json
-GET /api/v2/search/system/video/?q={{xxx}}&sort=默认排序
-
-q为搜索关键字可以为空，sort排序规则，默认排序，累计观看时长，累计观看人次，直播开始时间，直播结束时间
-
-Content-Type: application/json
-
-Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-```
-
-### 返回
-```json
-{
-    "previous": null,
-    "next": null,
-    "msg": "success",
-    "code": 200,
-    "count": 9,
-    "result": [
-        {
-            "id": 12,
-            "video_id": "43db5ce6bf3e11e9ae17881fa100a65e",
-            "title": "修改标题",
-            "video_image": "https://newtestcdn.youinsh.cn/staging/static/3.jpg",
-            "channel_icon": "https://newtestcdn.youinsh.cn/staging/static/logo/channel_icon.png",
-            "active": 1,
-            "start_time": "2019-09-09T12:12:00",
-            "end_time": "",
-            "browse_real_count": 0,
-            "video_status": {
-                "status": "live_wait",
-                "live_status": "直播未开始"
-            }
-        },
-        {
-            "id": 11,
-            "video_id": "3357df76bf3311e98902881fa100a65e",
-            "title": "这是第1个",
-            "video_image": "https://newtestcdn.youinsh.cn/staging/static/3.jpg",
-            "channel_icon": "https://newtestcdn.youinsh.cn/staging/static/logo/channel_icon.png",
-            "active": 1,
-            "start_time": "暂未设置",
-            "end_time": "",
-            "browse_real_count": 0,
-            "video_status": {
-                "status": "live_wait",
-                "live_status": "直播未开始"
-            }
-        }
-    ]
-}
-```
