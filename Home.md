@@ -909,7 +909,7 @@ POST /api/v2/course/copy/video_info/
 |名称|类型|是否必须|描述|
 |----|----|----|----|
 |video_id|`str`|是|频道id，对应get接口中返回的id|
-
+|content|`list`|是|复制到对象.基础设置：basic，自定义菜单：custommenu，广告：adv|
 
 
 #### 请求示例
@@ -918,7 +918,8 @@ POST /api/v2/course/copy/video_info/
 
 Content-Type: application/json
 {
-    "video_id": "xxx"
+    "video_id": "xxx",
+    "content":["basic","custommenu","adv"]
 }
 
 ```
@@ -1430,7 +1431,8 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
             "staging/doc/course/7ff289e2bcce11e9ba2b00163e0097a6vkrbv/pdf_file/pdf_image/2.png"
         ],  //文档转换成图片后oss路径地址
         "last_page": 12,//当前文档最后停留页码
-        "in_use": true      //此文档是否设为频道演示文档
+        "in_use": true,      //此文档是否设为频道演示文档
+        "down_path":["https://cecece"]//文档下载地址
     }
 }
 ```
