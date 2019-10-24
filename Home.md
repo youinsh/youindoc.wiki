@@ -1737,16 +1737,47 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
             "qrcode_url": "static/3.jpg",//公众号二维码
             "enter_show": true//是否进入时弹出
         },
-        "custommenu": [//自定义菜单，按照创建时间排序，menu_type目前只开发chat和text
+        "custommenu": [
             {
-                "menu_name": "聊天互动",//tab页名称
-                "menu_type": "chat",//tab类型，当为chat则显示聊天互动
-                "content": null//内容
+                "id": 1,        //id
+                "menu_name": "聊天互动",//tab名称
+                "menu_type": "chat",//类型
+                "content_type": null,//内容类型
+                "association": null,//关联视频的id list
+                "content": "",//文本内容
+                "sort": 0,//排序
+                "video_list": {}//关联视频时，视频内容
             },
             {
-                "menu_name": "直播简介",//tab页名称
-                "menu_type": "text",//当为text，显示的是图文模式，
-                "content": "为了房间可怜我发了晚饭\n微风你了我女人\nweww"//图文内容
+                "id": 2,
+                "menu_name": "直播简介",
+                "menu_type": "text",
+                "content_type": null,
+                "association": null,
+                "content": "为了房间可怜我发了晚饭\n微风你了我女人\nweww",
+                "sort": 0,
+                "video_list": {}
+            },
+            {
+                "id": 6,
+                "menu_name": "视频",
+                "menu_type": "video",
+                "content_type": "video",
+                "association": "[1,2]",
+                "content": "",
+                "sort": 2,
+                "video_list": [
+                    {
+                        "title": "1",
+                        "url": "https://newtestcdn.youinsh.cn/staging/1",
+                        "image": "https://newtestcdn.youinsh.cn/staging/1"
+                    },
+                    {
+                        "title": "1",
+                        "url": "https://newtestcdn.youinsh.cn/staging/1",
+                        "image": "https://newtestcdn.youinsh.cn/staging/1"
+                    }
+                ]
             }
         ],
         "advsettings": [//自定义广告信息
@@ -3032,7 +3063,19 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
             "menu_type": "chat",//菜单类型（暂时只支持以下 text：图文，video：视频，chat：聊天互动，rank：榜单排行）
             "content_type": null,//当为video则会关联视频表，这个字段会有数据
             "association": null,//当关联了视频，这个代表视频表的id
-            "content": ""//图文模式显示的内容
+            "content": "",//图文模式显示的内容
+            "video_list": [//当关联视频，视频内容
+                    {
+                        "title": "1",
+                        "url": "https://newtestcdn.youinsh.cn/staging/1",
+                        "image": "https://newtestcdn.youinsh.cn/staging/1"
+                    },
+                    {
+                        "title": "1",
+                        "url": "https://newtestcdn.youinsh.cn/staging/1",
+                        "image": "https://newtestcdn.youinsh.cn/staging/1"
+                    }
+                ]
         },
         {
             "id": 4,
@@ -3040,7 +3083,8 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
             "menu_type": "text",
             "content_type": null,
             "association": null,
-            "content": "qwqwqw"
+            "content": "qwqwqw",
+            "video_list":[]
         },
         {
             "id": 5,
@@ -3048,7 +3092,8 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
             "menu_type": "rank",
             "content_type": null,
             "association": null,
-            "content": "榜单暂未开发"
+            "content": "榜单暂未开发",
+            "video_list":[]
         }
     ]
 }
@@ -3067,10 +3112,13 @@ POST /api/v2/decoration/custommenu/add/
 |menu_name|`str`|是|是否显示 0:不显示，1显示|
 |menu_type|`str`|是|显示的公众号名称|
 |content|`str`|是|图片oss路径|
-|association|`str`|否|关联当视频id（此字段目前不需要，暂未开发）|
+|association|`str`|否|关联当视频id,传递参数为[1,2]|
 ```
 如若为新建，则所有参数都必须有，
 如为修改，则带入修改都字段
+当关联视频menu_type=video，association参数使用list，里面存放视频当id，转换成str传递
+如："[1,2,3]"
+
 ```
 
 #### 请求示例
@@ -3531,5 +3579,6 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
     "code": 200
 }
 ```
+
 
 
