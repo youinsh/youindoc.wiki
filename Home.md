@@ -244,10 +244,18 @@
   - [参数](#%E5%8F%82%E6%95%B0-59)
     - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-59)
   - [返回](#%E8%BF%94%E5%9B%9E-60)
-- [频道装修-获取现有问卷信息](#%E9%A2%91%E9%81%93%E8%A3%85%E4%BF%AE-%E8%8E%B7%E5%8F%96%E7%8E%B0%E6%9C%89%E9%97%AE%E5%8D%B7%E4%BF%A1%E6%81%AF)
+- [频道装修--获取视频预告回放功能信息](#%E9%A2%91%E9%81%93%E8%A3%85%E4%BF%AE--%E8%8E%B7%E5%8F%96%E8%A7%86%E9%A2%91%E9%A2%84%E5%91%8A%E5%9B%9E%E6%94%BE%E5%8A%9F%E8%83%BD%E4%BF%A1%E6%81%AF)
   - [参数](#%E5%8F%82%E6%95%B0-60)
     - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-60)
   - [返回](#%E8%BF%94%E5%9B%9E-61)
+- [频道装修--视频预告回放功能新建，或修改](#%E9%A2%91%E9%81%93%E8%A3%85%E4%BF%AE--%E8%A7%86%E9%A2%91%E9%A2%84%E5%91%8A%E5%9B%9E%E6%94%BE%E5%8A%9F%E8%83%BD%E6%96%B0%E5%BB%BA%E6%88%96%E4%BF%AE%E6%94%B9)
+  - [参数](#%E5%8F%82%E6%95%B0-61)
+    - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-61)
+  - [返回](#%E8%BF%94%E5%9B%9E-62)
+- [频道装修-获取现有问卷信息](#%E9%A2%91%E9%81%93%E8%A3%85%E4%BF%AE-%E8%8E%B7%E5%8F%96%E7%8E%B0%E6%9C%89%E9%97%AE%E5%8D%B7%E4%BF%A1%E6%81%AF)
+  - [参数](#%E5%8F%82%E6%95%B0-62)
+    - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-62)
+  - [返回](#%E8%BF%94%E5%9B%9E-63)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -3417,6 +3425,87 @@ Content-Type: application/json
 }
 ```
 
+## 频道装修--获取视频预告回放功能信息
+```
+GET /api/v2/decoration/preview/info/{{id}}/
+```
+### 参数
+
+|名称|类型|是否必须|描述|
+|----|----|----|----|
+|id|`int`|是|频道id|
+
+#### 请求示例
+
+```json
+GET /api/v2/decoration/preview/info/{{id}}/
+
+Content-Type: application/json
+
+Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+### 返回
+```json
+{
+    "msg": "success",
+    "code": 200,
+    "result": {
+        "id": 1,    //id
+        "course": "12",//频道id
+        "enterprise": "2",//企业id
+        "preview_show": false,//是否开启功能
+        "medias": "2",//关联的媒体库id
+        "media_url": "https://newtestcdn.youinsh.cn/staging/1",//媒体播放地址
+        "create_time": "2019-10-29T14:43:42.096515"//创建时间
+    }
+}
+```
+
+
+## 频道装修--视频预告回放功能新建，或修改
+```
+POST /api/v2/decoration/preview/edit/
+```
+### 参数
+
+|名称|类型|是否必须|描述|
+|----|----|----|----|
+|course|`str`|是|频道id|
+|preview_show|`int`|否|是否显示，0:不开启，1:开启|
+|medias|`str`|否|关联的媒体库媒体id|
+```
+如若为新建，则3个参数都必须有，
+如为修改，则带入修改的字段
+```
+
+#### 请求示例
+```json
+POST /api/v2/decoration/preview/edit/
+
+Content-Type: application/json
+{
+    "course": 12,
+    "medias": 2,
+    "preview_show": 1
+}
+```
+### 返回
+```json
+{
+    "result": {
+        "id": 1,
+        "course": "12",
+        "enterprise": "2",
+        "preview_show": true,
+        "medias": "2",
+        "media_url": "https://newtestcdn.youinsh.cn/staging/1",
+        "create_time": "2019-10-29T14:43:42.096515"
+    },
+    "code": 200,
+    "msg": "success"
+}
+```
 
 
 
@@ -3579,6 +3668,5 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
     "code": 200
 }
 ```
-
 
 
