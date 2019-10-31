@@ -1133,26 +1133,24 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```json
 {
     "code": 200,
-    "msg": "success",
     "result": {
-        "version_name": "标准试用版",       //版本信息
-        "surplus_date": [
-            296,
-            296
-        ],      //过期时间
-        "index_surplus_flow": "无限制",     //剩余流量
-        "metting_flow_limit": "无限制",     //会议模式剩余时长
-        "account": "0.00",              //余额
-        "index_time_limit": "2020-05-30T05:38:00Z",     //企业过期时间
-        "enterprise_limit": false,      //是否已经过期
-        "total_amount": null,           //消费总金额
-        "all_income": 0,                //总收益金额
-        "video_num": "不限制",              //剩余场次
-        "total_storage_spaces": "无限制",       //总存储空间
-        "limit_storage_spaces": "无限制",       //剩余存储空间
-        "index_flow_limit": "无限制",           //总流量
-        "metting_total_limit": "不限制"     //会议模式总时长
-    }
+        "use_storage_spaces": "0.19",//使用空间单位g
+        "account": "0.00",//余额
+        "total_amount": null,//消费总金额
+        "version_name": "标准试用版",//版本信息
+        "total_storage_spaces": 20,//总存储空间
+        "use_flow_limit": "12.21",//已经使用的时长
+        "index_surplus_flow": 0,//已经使用流量
+        "limit_storage_spaces": 19.81,//总剩余空间
+        "limit_flow": 5,//剩余流量
+        "metting_flow_limit": 87.78999999999999,//剩余时长
+        "index_flow_limit": 5,//总流量
+        "all_income": 0,//总收益金额
+        "metting_total_limit": 100,//总时长
+        "surplus_date": 1300,//剩余过期天数/单位为天
+        "index_time_limit": "2023-05-24T05:38:00Z"//过期时间
+    },
+    "msg": "success"
 }
 ```
 
