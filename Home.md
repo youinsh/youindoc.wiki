@@ -260,10 +260,30 @@
   - [参数](#%E5%8F%82%E6%95%B0-63)
     - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-63)
   - [返回](#%E8%BF%94%E5%9B%9E-64)
-- [频道装修-获取现有问卷信息](#%E9%A2%91%E9%81%93%E8%A3%85%E4%BF%AE-%E8%8E%B7%E5%8F%96%E7%8E%B0%E6%9C%89%E9%97%AE%E5%8D%B7%E4%BF%A1%E6%81%AF)
+- [频道装修--问卷-题库创建题目](#%E9%A2%91%E9%81%93%E8%A3%85%E4%BF%AE--%E9%97%AE%E5%8D%B7-%E9%A2%98%E5%BA%93%E5%88%9B%E5%BB%BA%E9%A2%98%E7%9B%AE)
   - [参数](#%E5%8F%82%E6%95%B0-64)
     - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-64)
   - [返回](#%E8%BF%94%E5%9B%9E-65)
+- [频道装修--问卷-问卷题目列表](#%E9%A2%91%E9%81%93%E8%A3%85%E4%BF%AE--%E9%97%AE%E5%8D%B7-%E9%97%AE%E5%8D%B7%E9%A2%98%E7%9B%AE%E5%88%97%E8%A1%A8)
+  - [参数](#%E5%8F%82%E6%95%B0-65)
+    - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-65)
+  - [返回](#%E8%BF%94%E5%9B%9E-66)
+- [频道装修--问卷-修改问卷题目](#%E9%A2%91%E9%81%93%E8%A3%85%E4%BF%AE--%E9%97%AE%E5%8D%B7-%E4%BF%AE%E6%94%B9%E9%97%AE%E5%8D%B7%E9%A2%98%E7%9B%AE)
+  - [参数](#%E5%8F%82%E6%95%B0-66)
+    - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-66)
+  - [返回](#%E8%BF%94%E5%9B%9E-67)
+- [频道装修--问卷-新建题目内容](#%E9%A2%91%E9%81%93%E8%A3%85%E4%BF%AE--%E9%97%AE%E5%8D%B7-%E6%96%B0%E5%BB%BA%E9%A2%98%E7%9B%AE%E5%86%85%E5%AE%B9)
+  - [参数](#%E5%8F%82%E6%95%B0-67)
+    - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-67)
+  - [返回](#%E8%BF%94%E5%9B%9E-68)
+- [频道装修--问卷-开启或者关闭问卷功能](#%E9%A2%91%E9%81%93%E8%A3%85%E4%BF%AE--%E9%97%AE%E5%8D%B7-%E5%BC%80%E5%90%AF%E6%88%96%E8%80%85%E5%85%B3%E9%97%AD%E9%97%AE%E5%8D%B7%E5%8A%9F%E8%83%BD)
+  - [参数](#%E5%8F%82%E6%95%B0-68)
+    - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-68)
+  - [返回](#%E8%BF%94%E5%9B%9E-69)
+- [频道装修--问卷-获取题目的具体内容](#%E9%A2%91%E9%81%93%E8%A3%85%E4%BF%AE--%E9%97%AE%E5%8D%B7-%E8%8E%B7%E5%8F%96%E9%A2%98%E7%9B%AE%E7%9A%84%E5%85%B7%E4%BD%93%E5%86%85%E5%AE%B9)
+  - [参数](#%E5%8F%82%E6%95%B0-69)
+    - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-69)
+  - [返回](#%E8%BF%94%E5%9B%9E-70)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -806,13 +826,13 @@ Content-Type: application/json
     "result": {
         "id": 1,
         "enterprise": "2",
-        "name": "张测试企业",
-        "email": "jew@qq.com",
-        "adress": "看完饥饿和氛围",
-        "bussiness_license": "12efwef2",
-        "image": "static/wefwe.jpg",
-        "image_url": "https://newtestcdn.youinsh.cn/staging/static/wefwe.jpg",
-        "status": 2,
+        "name": "张测试企业",//企业名称
+        "email": "jew@qq.com",//邮箱
+        "adress": "看完饥饿和氛围",//地址
+        "bussiness_license": "12efwef2",//营业执照号
+        "image": "static/wefwe.jpg",//图片oss路径地址
+        "image_url": "https://newtestcdn.youinsh.cn/staging/static/wefwe.jpg",//图片完整地址
+        "status": 2,//状态。1:认证完成，2:认证中，3:认证失败
         "create_time": "2019-10-30T16:59:39.887164"
     }
 }
@@ -3606,8 +3626,320 @@ Content-Type: application/json
 ```
 
 
+## 频道装修--问卷-题库创建题目
+```
+POST /api/v2/decoration/questionnaire/create_category/
+```
+### 参数
 
-## 频道装修-获取现有问卷信息
+|名称|类型|是否必须|描述|
+|----|----|----|----|
+|question_type|`str`|是|题库类型，que：问卷，exam：考试，link：外链|
+|question_title|`str`|是|问卷的标题|
+|link|`str`|否|当类型为外链，外链的地址|
+
+#### 请求示例
+```json
+POST /api/v2/decoration/questionnaire/create_category/
+
+Content-Type: application/json
+{
+    "question_type": "link",
+    "question_title": "外链1",
+    "link":"https://baidu.com/link/"
+}
+```
+### 返回
+```json
+{
+    "result": {
+        "id": 3,
+        "questionnaire": null,
+        "enterprise": "2",
+        "question_type": "link",
+        "question_title": "外链1",
+        "active": 1,
+        "link": "https://baidu.com/link/",
+        "create_time": "2019-11-06T13:15:46.829639"
+    },
+    "msg": "success",
+    "code": 200
+}
+```
+
+## 频道装修--问卷-问卷题目列表
+```
+GET /api/v2/decoration/questionnaire/short_list/
+```
+### 参数
+
+|名称|类型|是否必须|描述|
+|----|----|----|----|
+
+#### 请求示例
+
+```json
+GET /api/v2/decoration/questionnaire/short_list/
+
+Content-Type: application/json
+
+Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+### 返回
+```json
+{
+    "code": 200,
+    "msg": "success",
+    "result": [
+        {
+            "id": 1,//问卷题目id
+            "enterprise": "2",//关联企业id
+            "question_type": "que",//问卷题目类型
+            "question_title": "问卷修改1",//问卷标题
+            "active": 1,//是否被删除，0:已经删除，1:状态正常
+            "link": null,//外链的地址
+            "create_time": "2019-11-06T10:49:14.983432"//创建时间
+        },
+        {
+            "id": 2,
+            "enterprise": "2",
+            "question_type": "exam",
+            "question_title": "考试1",
+            "active": 1,
+            "link": null,
+            "create_time": "2019-11-06T10:49:50.140780"
+        },
+        {
+            "id": 3,
+            "enterprise": "2",
+            "question_type": "link",
+            "question_title": "外链1",
+            "active": 1,
+            "link": "https://baidu.com/link/",
+            "create_time": "2019-11-06T13:15:46.829639"
+        }
+    ]
+}
+```
+
+
+## 频道装修--问卷-修改问卷题目
+```
+POST /api/v2/decoration/questionnaire/up_category/{{id}}/
+```
+### 参数
+
+|名称|类型|是否必须|描述|
+|----|----|----|----|
+|id|`int`|是|问卷题目id|
+|question_title|`str`|是|问卷的标题|
+|active|`int`|是|1:正常，0:删除|
+|link|`str`|否|当类型为外链，外链的地址|
+
+#### 请求示例
+```json
+POST /api/v2/decoration/questionnaire/up_category/{{id}}/
+
+Content-Type: application/json
+{
+    "question_title": "问卷标题",
+    "active": 1,
+    "link":"https://baidu.com/link/"
+}
+```
+```
+修改哪个参数带入哪个参数，当删除只需要带入active为0
+```
+### 返回
+```json
+{
+    "code": 200,
+    "msg": "success",
+    "result": {
+        "id": 1,
+        "enterprise": "2",
+        "question_type": "que",
+        "question_title": "问卷修改1",
+        "active": 1,
+        "link": null,
+        "create_time": "2019-11-06T10:49:14.983432"
+    }
+}
+```
+
+
+## 频道装修--问卷-新建题目内容
+```
+POST /api/v2/decoration/questionnaire/create_question/
+```
+### 参数
+
+|名称|类型|是否必须|描述|
+|----|----|----|----|
+
+
+#### 请求示例
+```json
+POST /api/v2/decoration/questionnaire/create_question/
+
+Content-Type: application/json
+[
+    {//添加报名信息，姓名
+        "quecon_type": "registration",//类型固定为registration
+        "category_id":2,//关联的题目id
+        "title":"姓名",//显示的名称
+        "must_fill":1,//是否必须填
+        "sort":1//排序越小越靠前
+    },
+    {//添加报名信息，手机号码
+        "quecon_type": "registration",//类型固定为registration
+        "category_id":2,//关联的题目id
+        "title":"手机号码",//显示的名称
+        "must_fill":1,//是否必须填
+        "send_code":1,//是否发送验证码
+        "sms_alerts":1,//是否短信提醒
+        "sort":2
+    },
+    {//添加单选题目
+        "quecon_type": "single",//单选固定为：single
+        "category_id":2,//题目id
+        "option_title":"考试单选第一题",//单选题的题目
+        "must_fill":1,//是否必须填
+        "allow_text":1,//是否允许填写答案
+        "score":10,//此题分数
+        "sort":3,//排序
+        "options":[//题目的选项
+        	{
+        		"content":"考试选项a",//选项内容
+        		"is_correct":1,//是否是正确答案
+        		"sort":1//排序
+        	},
+        	{
+        		"content":"考试选项b",
+        		"is_correct":0,
+        		"sort":2
+        	},
+        	{
+        		"content":"考试选项c",
+        		"is_correct":0,
+        		"sort":3
+        	},
+        	{
+        		"content":"考试选项d",
+        		"is_correct":0,
+        		"sort":4
+        	}
+        	]
+    },
+    {//添加多选题
+        "quecon_type": "multiple",//多选题固定，multiple
+        "category_id":2,//题目id
+        "option_title":"考试多选第一题",//多选题目内容
+        "must_fill":0,//是否必填
+        "allow_text":0,//是否可以填写答案
+        "score":20,//分数
+        "sort":5,//排序
+        "options":[//选项
+        	{
+        		"content":"考试选项a3",//选项内容
+        		"is_correct":1,//是否正确答案
+        		"sort":1//排序
+        	},
+        	{
+        		"content":"考试选项b3",
+        		"is_correct":1,
+        		"sort":2
+        	},
+        	{
+        		"content":"考试选项c3",
+        		"is_correct":0,
+        		"sort":3
+        	},
+        	{
+        		"content":"考试选项d3",
+        		"is_correct":0,
+        		"sort":4
+        	}
+        	]
+    },
+    {//问答题
+    	"quecon_type": "answer",//问答题固定，answer
+        "category_id":2,//题目id
+        "option_title":"考试问答第一提",//题目内容
+        "must_fill":0,//是否必填
+        "allow_text":0,//是否允许填写答案
+        "score":20,//分数
+        "sort":6//排序
+    }
+]
+```
+```
+添加哪种题型，带入哪种题型的参数
+```
+### 返回
+```json
+{
+    "code": 200,
+    "result": {},
+    "msg": "success"
+}
+```
+
+## 频道装修--问卷-开启或者关闭问卷功能
+```
+POST /api/v2/decoration/questionnaire/main/
+```
+### 参数
+
+|名称|类型|是否必须|描述|
+|----|----|----|----|
+|course|`int`|是|频道id|
+|show_active|`int`|是|是否显示，0:不开启，1:开启|
+|que_position|`str`|是|问卷显示在直播进入前还是直播中，before：观看前显示，ining：观看时显示|
+|name|`str`|是|显示的问卷功能性名称|
+|questionnaire_category|`int`|是|绑定的题目id|
+```
+如若为新建，则3个参数都必须有，
+如为修改，则带入修改的字段
+```
+
+#### 请求示例
+```json
+POST /api/v2/decoration/questionnaire/main/
+
+Content-Type: application/json
+{
+    "course": 12,
+    "que_position": "before",
+    "show_active": 1,
+    "name": "张某某",
+    "questionnaire_category":1
+}
+```
+### 返回
+```json
+{
+    "msg": "success",
+    "code": 200,
+    "result": {
+        "id": 10,//id
+        "course": "12",//频道id
+        "questionnaire_category": "1",//绑定的题目id
+        "enterprise": "2",//企业id
+        "user": "6",//创建的用户id
+        "show_active": true,//是否开启
+        "que_position": "before",//问卷显示时机
+        "image": null,//暂不处理图片
+        "name": "张某某",//功能性名称
+        "description": null,//简介
+        "create_time": "2019-11-05T15:17:15.286194"//创建时间
+    }
+}
+```
+
+
+## 频道装修--问卷-获取题目的具体内容
 ```
 GET /api/v2/decoration/questionnaire/info/{{id}}/
 ```
@@ -3615,7 +3947,6 @@ GET /api/v2/decoration/questionnaire/info/{{id}}/
 
 |名称|类型|是否必须|描述|
 |----|----|----|----|
-|id|`int`|是|频道id|
 
 #### 请求示例
 
@@ -3630,141 +3961,159 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ### 返回
 ```json
 {
+    "code": 200,
+    "msg": "success",
     "result": {
-        "id": 8,    //问卷id
-        "course": "10",//频道id
-        "enterprise": "2",//企业id
-        "show_active": true,//是否显示
-        "que_position": "before",//显示在观看页前还是观看页ining：观看页，before：观看页前
-        "image": "https://newtestcdn.youinsh.cn/staging/static/xiugai.jpg",//图片地址
-        "name": "测试问卷修改",//问卷名称
-        "description": "修改后",//问卷描述
-        "questionnairecontent": [//问卷内容
-            {
-                "id": 13,//内容id
-                "questionnaire": "8",//所属问卷id
-                "show_type": "name",//内容类别，name：昵称，tel：手机，text_one：单行文字，text_mul：多行文字
-                "nickname": "昵称修改",//当类型为昵称，此属性有数据，昵称显示名字
-                "tel": null,//当类型为手机，此属性显示手机好吗
-                "send_code": 0,//当类型为手机，此属性是否发送验证码
-                "sms_alerts": 0,//当类型为手机，此属性是否短信提醒
-                "sms_start_time": null,//当类型为手机，设置开始时间
-                "sms_time_min": 0,//当类型为手机，开始前几分钟提醒
-                "content": null,//当类型为单行文字，文字内容
-                "multiline": null,//当类型为多行文字，文字内容
-                "must_fill": 0,//是否必填
-                "sort": 0,//排序
-                "create_time": "2019-08-28T10:47:39.286339"
+        "id": 2,//题目id
+        "enterprise": "2",//关联的企业id
+        "question_type": "exam",//题目类型 que:问卷,exam:考试,link:外链
+        "question_title": "考试1",//标题
+        "active": 1,//是否启用
+        "link": null,//外链地址
+        "question": [//题目内容
+            {//报名信息
+                "id": 9,
+                "title": "姓名",//内容标题
+                "must_fill": 1,//是否必填
+                "send_code": 0,//是否发送验证码
+                "sms_alerts": 0,//是否发送短信提示
+                "sort": 1,//排序
+                "active": 1//是否启用
             },
             {
-                "id": 14,
-                "questionnaire": "8",
-                "show_type": "tel",
-                "nickname": null,
-                "tel": "123232222",
+                "id": 10,
+                "title": "手机号码",
+                "must_fill": 1,
                 "send_code": 1,
                 "sms_alerts": 1,
-                "sms_start_time": "2019-10-22T12:12:00",
-                "sms_time_min": 6,
-                "content": null,
-                "multiline": null,
-                "must_fill": 1,
-                "sort": 0,
-                "create_time": "2019-08-28T10:47:39.312104"
-            },
-            {
-                "id": 15,
-                "questionnaire": "8",
-                "show_type": "text_one",
-                "nickname": null,
-                "tel": null,
-                "send_code": 0,
-                "sms_alerts": 0,
-                "sms_start_time": null,
-                "sms_time_min": 0,
-                "content": "修改",
-                "multiline": null,
-                "must_fill": 0,
-                "sort": 0,
-                "create_time": "2019-08-28T10:47:39.336815"
+                "sort": 2,
+                "active": 1
             },
             {
                 "id": 16,
-                "questionnaire": "8",
-                "show_type": "text_mul",
-                "nickname": null,
-                "tel": null,
-                "send_code": 0,
-                "sms_alerts": 0,
-                "sms_start_time": null,
-                "sms_time_min": 0,
-                "content": null,
-                "multiline": "改改改",
-                "must_fill": 0,
-                "sort": 0,
-                "create_time": "2019-08-28T10:47:39.361684"
-            }
-        ],
-        "questionnairemultiplechoice": [//问卷内容，问答题和选择题
-            {
-                "id": 7,//内容id
-                "questionnaire": "8",//所属问卷
-                "show_type": "choice",//类型，choice：选择题，answer：问答题
-                "must_fill": 0,//是否必填
-                "essay_name": null,//当类型为问答题，问答题题目
-                "choice_name": "修改选择",//当类型为选择题，题目内容
-                "allow_text": 1,//当类型为选择题，是否允许自己填答案
-                "choice_type": "multiple",//当类型为选择题，single：单选题，multiple：多选题
-                "answerquestion": [//当类型为选择提，
+                "question_category": "2",//绑定的题目id
+                "questioncon_type": "single",//题目类型single：单选，multiple：多选，answer：问答
+                "option_title": "考试单选第一题",//题目内容
+                "must_fill": 1,//否是必填
+                "allow_text": 1,//是否允许填写答案
+                "score": 10,//分数
+                "active": 1,//是否启用
+                "sort": 3,//排序
+                "options": [//选项
                     {
-                        "id": 10,//选择题选项id
-                        "choice_title": "A",//选项名称
-                        "choice_name": "aaa"//选项内容
+                        "id": 33,
+                        "content": "考试选项a",//选项内容
+                        "is_correct": true,//是否是正确答案
+                        "sort": 1//排序
                     },
                     {
-                        "id": 11,
-                        "choice_title": "B",
-                        "choice_name": "bbb"
+                        "id": 34,
+                        "content": "考试选项b",
+                        "is_correct": false,
+                        "sort": 2
                     },
                     {
-                        "id": 12,
-                        "choice_title": "C",
-                        "choice_name": "cbb"
+                        "id": 35,
+                        "content": "考试选项c",
+                        "is_correct": false,
+                        "sort": 3
                     },
                     {
-                        "id": 17,
-                        "choice_title": "D",
-                        "choice_name": "d"
+                        "id": 36,
+                        "content": "考试选项d",
+                        "is_correct": false,
+                        "sort": 4
                     }
                 ]
             },
             {
-                "id": 8,
-                "questionnaire": "8",
-                "show_type": "answer",
+                "id": 17,
+                "question_category": "2",
+                "questioncon_type": "single",
+                "option_title": "考试单选第二题",
                 "must_fill": 0,
-                "essay_name": "问答题目修改",
-                "choice_name": null,
                 "allow_text": 0,
-                "choice_type": "single",
-                "answerquestion": []
+                "score": 20,
+                "active": 1,
+                "sort": 4,
+                "options": [
+                    {
+                        "id": 37,
+                        "content": "考试选项a2",
+                        "is_correct": false,
+                        "sort": 1
+                    },
+                    {
+                        "id": 38,
+                        "content": "考试选项b2",
+                        "is_correct": true,
+                        "sort": 2
+                    },
+                    {
+                        "id": 39,
+                        "content": "考试选项c2",
+                        "is_correct": false,
+                        "sort": 3
+                    },
+                    {
+                        "id": 40,
+                        "content": "考试选项d2",
+                        "is_correct": false,
+                        "sort": 4
+                    }
+                ]
             },
             {
-                "id": 12,
-                "questionnaire": "8",
-                "show_type": "answer",
+                "id": 18,
+                "question_category": "2",
+                "questioncon_type": "multiple",
+                "option_title": "考试多选第一题",
                 "must_fill": 0,
-                "essay_name": "问答题目新建",
-                "choice_name": null,
                 "allow_text": 0,
-                "choice_type": "single",
-                "answerquestion": []
+                "score": 20,
+                "active": 1,
+                "sort": 5,
+                "options": [
+                    {
+                        "id": 41,
+                        "content": "考试选项a3",
+                        "is_correct": true,
+                        "sort": 1
+                    },
+                    {
+                        "id": 42,
+                        "content": "考试选项b3",
+                        "is_correct": true,
+                        "sort": 2
+                    },
+                    {
+                        "id": 43,
+                        "content": "考试选项c3",
+                        "is_correct": false,
+                        "sort": 3
+                    },
+                    {
+                        "id": 44,
+                        "content": "考试选项d3",
+                        "is_correct": false,
+                        "sort": 4
+                    }
+                ]
+            },
+            {
+                "id": 19,
+                "question_category": "2",
+                "questioncon_type": "answer",
+                "option_title": "考试问答第一提",
+                "must_fill": 0,
+                "allow_text": 0,
+                "score": 20,
+                "active": 1,
+                "sort": 6,
+                "options": []
             }
-        ]
-    },
-    "msg": "success",
-    "code": 200
+        ],
+        "create_time": "2019-11-06T10:49:50.140780"
+    }
 }
 ```
-
-
