@@ -284,6 +284,18 @@
   - [参数](#%E5%8F%82%E6%95%B0-69)
     - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-69)
   - [返回](#%E8%BF%94%E5%9B%9E-70)
+- [频道装修--问卷-提交答案](#%E9%A2%91%E9%81%93%E8%A3%85%E4%BF%AE--%E9%97%AE%E5%8D%B7-%E6%8F%90%E4%BA%A4%E7%AD%94%E6%A1%88)
+  - [参数](#%E5%8F%82%E6%95%B0-70)
+    - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-70)
+  - [返回](#%E8%BF%94%E5%9B%9E-71)
+- [频道装修--问卷-报名发送验证码](#%E9%A2%91%E9%81%93%E8%A3%85%E4%BF%AE--%E9%97%AE%E5%8D%B7-%E6%8A%A5%E5%90%8D%E5%8F%91%E9%80%81%E9%AA%8C%E8%AF%81%E7%A0%81)
+  - [参数](#%E5%8F%82%E6%95%B0-71)
+    - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-71)
+  - [返回](#%E8%BF%94%E5%9B%9E-72)
+- [频道装修--问卷-获取消费记录](#%E9%A2%91%E9%81%93%E8%A3%85%E4%BF%AE--%E9%97%AE%E5%8D%B7-%E8%8E%B7%E5%8F%96%E6%B6%88%E8%B4%B9%E8%AE%B0%E5%BD%95)
+  - [参数](#%E5%8F%82%E6%95%B0-72)
+    - [请求示例](#%E8%AF%B7%E6%B1%82%E7%A4%BA%E4%BE%8B-72)
+  - [返回](#%E8%BF%94%E5%9B%9E-73)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -3973,25 +3985,29 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
         "question": [//题目内容
             {//报名信息
                 "id": 9,
+                "information": "3",//报名功能表的id
                 "title": "姓名",//内容标题
                 "must_fill": 1,//是否必填
                 "send_code": 0,//是否发送验证码
                 "sms_alerts": 0,//是否发送短信提示
                 "sort": 1,//排序
-                "active": 1//是否启用
+                "active": 1,//是否启用
+                "questioncon_type": "exam_info"//报名的固定类型
             },
             {
                 "id": 10,
+                "information": "3",//报名功能表的id
                 "title": "手机号码",
                 "must_fill": 1,
                 "send_code": 1,
                 "sms_alerts": 1,
                 "sort": 2,
-                "active": 1
+                "active": 1,
+                "questioncon_type": "exam_info"//报名的固定类型
             },
             {
-                "id": 16,
-                "question_category": "2",//绑定的题目id
+                "id": 16,//此题目的id
+                "question_category": "2",//绑定的问卷id
                 "questioncon_type": "single",//题目类型single：单选，multiple：多选，answer：问答
                 "option_title": "考试单选第一题",//题目内容
                 "must_fill": 1,//否是必填
@@ -4001,7 +4017,7 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
                 "sort": 3,//排序
                 "options": [//选项
                     {
-                        "id": 33,
+                        "id": 33,//选项id
                         "content": "考试选项a",//选项内容
                         "is_correct": true,//是否是正确答案
                         "sort": 1//排序
@@ -4115,5 +4131,197 @@ Authorization: jwt xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
         ],
         "create_time": "2019-11-06T10:49:50.140780"
     }
+}
+```
+
+
+
+## 频道装修--问卷-提交答案
+```
+POST /api/v2/decoration/questionnaire/create_multiple/
+```
+### 参数
+
+|名称|类型|是否必须|描述|
+|----|----|----|----|
+
+```
+如若为新建，则3个参数都必须有，
+如为修改，则带入修改的字段
+```
+
+#### 请求示例
+```json
+POST /api/v2/decoration/questionnaire/create_multiple/
+
+Content-Type: application/json
+{
+	"category_id":2,//问卷的id
+	"response":[
+		{
+			"information_content": 9,//报名功能选项表的id
+			"questioncon_type":"exam_info",//当存在填写报名信息，固定type
+			"information":3,//报名关联当报名表
+			"content": "张军",//填写内容
+			"option_id":""//此参数当为报名不用带入。或者带入空
+		},
+		{
+			"information_content": 10,
+			"questioncon_type":"exam_info",
+			"information":3,
+			"content": "15751100962",
+			"option_id":""
+		},
+		{
+			"question_id": 16,//此条题目的id
+			"questioncon_type":"single",//当为单选
+			"content": "",//选择题内容为空
+			"option_id":33,//提交选项的id
+		},
+		{
+			"question_id": 17,
+			"questioncon_type":"multiple",//多选
+			"content": "",
+			"option_id":37,
+		},
+		{
+			"question_id": 17,
+			"questioncon_type":"multiple",
+			"content": "",
+			"option_id":38,
+		},
+		{
+			"question_id": 18,
+			"questioncon_type":"multiple",
+			"content": "",
+			"option_id":41,
+		},
+		{
+			"question_id": 18,
+			"questioncon_type":"multiple",
+			"content": "",
+			"option_id":42,
+		},
+		{
+			"question_id": 19,
+			"questioncon_type":"answer",//问答
+			"content": "回答文艺",
+			"option_id":"",
+		}
+		]
+}
+```
+### 返回
+```json
+{
+    "msg": "success",
+    "code": 200,
+    "result": {
+    }
+}
+```
+
+
+
+## 频道装修--问卷-报名发送验证码
+```
+POST /api/v2/base/send_message_code/
+```
+### 参数
+
+|名称|类型|是否必须|描述|
+|----|----|----|----|
+|phone|`str`|是|手机号码|
+|operate|`str`|是|固定为 6|
+|content_type|`str`|是|问卷固定为 que|
+|content_id|`int`|是|问卷id|
+```
+如若为新建，则3个参数都必须有，
+如为修改，则带入修改的字段
+```
+
+#### 请求示例
+```json
+POST /api/v2/base/send_message_code/
+
+Content-Type: application/json
+{
+	"phone":"17521028236",
+	"operate":"6",
+	"content_type":"que",
+	"content_id":2
+}
+```
+### 返回
+```json
+{
+    "msg": "success",
+    "code": 200,
+    "result": {}
+}
+```
+
+
+
+## 频道装修--问卷-获取消费记录
+```
+POST /api/v2/analysis/purchase_record/
+```
+### 参数
+
+|名称|类型|是否必须|描述|
+|----|----|----|----|
+|content_type|`str`|是|问卷固定为 que|
+|content_id|`int`|是|问卷id|
+```
+如若为新建，则3个参数都必须有，
+如为修改，则带入修改的字段
+```
+
+#### 请求示例
+```json
+POST /api/v2/analysis/purchase_record/
+
+Content-Type: application/json
+{
+	"content_type":"que",
+	"content_id":2
+}
+```
+### 返回
+```json
+{
+    "previous": null,
+    "next": null,
+    "count": 2,
+    "code": 200,
+    "result": {
+        "all_money": "0.02",//总消费额
+        "response": [
+            {
+                "id": 1,
+                "enterprise": "2",//企业id
+                "user": "6",//消费用户
+                "phone": "17521028236",//手机号码
+                "send_success": 1,//是否发送成功
+                "content_type": "que",//消费的类别，问卷固定为que
+                "content_id": "2",//消费类别绑定的问卷的id
+                "pay_money": "0.01",//消费金额
+                "create_time": "2019-11-07T15:46:22.679458"//消费时间
+            },
+            {
+                "id": 2,
+                "enterprise": "2",
+                "user": "6",
+                "phone": "12221",
+                "send_success": 1,
+                "content_type": "que",
+                "content_id": "2",
+                "pay_money": "0.01",
+                "create_time": "2019-11-07T15:46:22.679458"
+            }
+        ]
+    },
+    "msg": "success"
 }
 ```
